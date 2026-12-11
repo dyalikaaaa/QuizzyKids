@@ -1,25 +1,58 @@
 /**
- * Mesin Kuis Interaktif Quizzy Kids
- * - Menampilkan 1 soal per waktu
- * - 4 tombol pilihan besar
+ * Mesin Kuis Interaktif Quizzy Kids (Static / LocalStorage)
+ * - Mengambil data kuis & soal dari QuizzyStore berdasarkan parameter ?id=
+ * - Menampilkan 1 soal per waktu dengan 4 opsi pilihan ganda (A, B, C, D)
  * - Indikator nomor soal & progress bar
  * - Penanda jawaban benar/salah langsung
- * - Skor otomatis & pengiriman ke server PHP untuk disimpan di MySQL
+ * - Skor otomatis & penyimpanan hasil ke LocalStorage
  */
 document.addEventListener('DOMContentLoaded', () => {
     const app = document.getElementById('quizApp');
-    if (!app) return;
+    if (!app || !window.QuizzyStore) return;
 
-    const questions = JSON.parse(app.dataset.questions || '[]');
-    const quizId = parseInt(app.dataset.quizId || '0', 10);
-    const saveEndpoint = app.dataset.saveUrl || 'api/simpan_hasil.php';
-    const resultBaseUrl = app.dataset.resultUrl || 'hasil.php';
+    const Store = window.QuizzyStore;
+    const e = window.escapeHtml;
+    const quizId = window.getIntQueryParam('id', 0);
+    const kuis = Store.getQuizById(quizId, true);
 
+    if (!kuis) {
+        Store.setFlash('warning', 'Kuis tidak ditemukan atau sudah tidak aktif.');
+        window.location.href = 'kategori.html';
+        return;
+    }
+
+    document.title = `${kuis.judul} - Quizzy Kids`;
+
+    const questions = Store.getSoalByQuizId(quizId);
+    const emptyEl = document.getElementById('quizEmptyState');
     const startScreen = document.getElementById('quizStartScreen');
     const playScreen = document.getElementById('quizPlayScreen');
+
+    if (!questions.length) {
+        app.style.display = 'none';
+        if (emptyEl) emptyEl.style.display = 'block';
+        return;
+    }
+
+    // Render metadata kuis pada layar intro
+    const badgesEl = document.getElementById('quizIntroBadges');
+    const titleEl = document.getElementById('quizIntroTitle');
+    const descEl = document.getElementById('quizIntroDesc');
+
+    if (badgesEl) {
+        const diffCls = Store.difficultyBadgeClass(kuis.tingkat_kesulitan);
+        badgesEl.innerHTML = `
+            <span class="pill pill-blue">${e(kuis.nama_kelas)}</span>
+            <span class="pill pill-slate">${e(kuis.nama_mapel)}</span>
+            <span class="pill ${e(diffCls)}">${e(kuis.tingkat_kesulitan)}</span>
+            <span class="pill pill-blue">${questions.length} Soal</span>
+        `;
+    }
+    if (titleEl) titleEl.textContent = kuis.judul;
+    if (descEl) descEl.textContent = kuis.deskripsi;
+
     const startForm = document.getElementById('quizStartForm');
     const studentNameInput = document.getElementById('namaSiswaInput');
-
     const counterEl = document.getElementById('questionCounter');
     const liveScoreEl = document.getElementById('liveScoreBadge');
     const progressFill = document.getElementById('progressFill');
@@ -27,8 +60,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const optionsList = document.getElementById('optionsList');
     const feedbackBox = document.getElementById('answerFeedback');
     const nextBtn = document.getElementById('nextQuestionBtn');
-
-    if (!questions.length) return;
 
     let currentIndex = 0;
     let correctCount = 0;
@@ -48,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const total = questions.length;
         const currentNum = currentIndex + 1;
         counterEl.textContent = `Soal ${currentNum} dari ${total}`;
-        const percent = Math.round(((currentIndex) / total) * 100);
+        const percent = Math.round((currentIndex / total) * 100);
         progressFill.style.width = `${percent}%`;
         liveScoreEl.textContent = `Benar: ${correctCount}`;
     }
@@ -119,55 +150,39 @@ document.addEventListener('DOMContentLoaded', () => {
         nextBtn.style.display = 'inline-flex';
     }
 
-    async function finishQuiz() {
+    function finishQuiz() {
         if (isSubmitting) return;
         isSubmitting = true;
         nextBtn.disabled = true;
         nextBtn.textContent = 'Menyimpan Hasil...';
 
         const total = questions.length;
-        const percentage = Math.round((correctCount / total) * 10000) / 100;
-        const score = Math.round((correctCount / total) * 100);
+        const saved = Store.saveQuizResult({
+            id_kuis: quizId,
+            nama_siswa: studentName,
+            jumlah_benar: correctCount,
+            jumlah_salah: wrongCount,
+            total_soal: total,
+        });
 
-        try {
-            const response = await fetch(saveEndpoint, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    id_kuis: quizId,
-                    nama_siswa: studentName,
-                    skor: score,
-                    jumlah_benar: correctCount,
-                    jumlah_salah: wrongCount,
-                    total_soal: total,
-                    persentase: percentage,
-                }),
-            });
-            const data = await response.json();
-            if (data && data.id_hasil) {
-                window.location.href = `${resultBaseUrl}?id_hasil=${encodeURIComponent(data.id_hasil)}`;
-                return;
-            }
-        } catch (err) {
-            console.error('Gagal menyimpan hasil ke server:', err);
+        if (saved && saved.id_hasil) {
+            window.location.href = `hasil.html?id_hasil=${encodeURIComponent(saved.id_hasil)}`;
+            return;
         }
 
-        // Fallback aman jika penyimpanan gagal
         const params = new URLSearchParams({
             id_kuis: String(quizId),
             nama: studentName,
-            skor: String(score),
             benar: String(correctCount),
-            salah: String(wrongCount),
             total: String(total),
         });
-        window.location.href = `${resultBaseUrl}?${params.toString()}`;
+        window.location.href = `hasil.html?${params.toString()}`;
     }
 
     if (startForm) {
-        startForm.addEventListener('submit', (e) => {
-            e.preventDefault();
-            const rawName = (studentNameInput?.value || '').trim();
+        startForm.addEventListener('submit', (ev) => {
+            ev.preventDefault();
+            const rawName = (studentNameInput ? studentNameInput.value : '').trim();
             studentName = rawName !== '' ? rawName : 'Siswa Tamu';
             startScreen.style.display = 'none';
             playScreen.style.display = 'block';
@@ -175,12 +190,14 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    nextBtn.addEventListener('click', () => {
-        if (currentIndex < questions.length - 1) {
-            currentIndex += 1;
-            renderQuestion();
-        } else {
-            finishQuiz();
-        }
-    });
+    if (nextBtn) {
+        nextBtn.addEventListener('click', () => {
+            if (currentIndex < questions.length - 1) {
+                currentIndex += 1;
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        });
+    }
 });

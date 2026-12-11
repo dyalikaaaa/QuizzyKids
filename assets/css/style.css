@@ -89,6 +89,28 @@ img, svg {
     max-width: 100%;
 }
 
+.brand-icon img,
+.hero-illustration-img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.hero-illustration-img {
+    border-radius: 24px;
+}
+
+.security-notice {
+    margin-top: 14px;
+    padding: 12px 14px;
+    background: var(--yellow-50);
+    border: 2px solid var(--yellow-100);
+    border-radius: 14px;
+    font-size: 0.86rem;
+    color: #92400E;
+    line-height: 1.5;
+}
+
 .container {
     width: 100%;
     max-width: 1180px;

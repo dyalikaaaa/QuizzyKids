@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizzy Kids - Belajar Jadi Lebih Seru!</title>
+    <meta name="description" content="Quizzy Kids adalah platform kuis edukasi interaktif untuk siswa SD kelas 1 sampai kelas 6 serta media evaluasi bagi guru.">
+    <link rel="icon" type="image/svg+xml" href="assets/images/logo-quizzy.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body data-page="home">
+<header class="site-header">
+    <div class="container nav-wrapper">
+        <a href="index.html" class="brand-logo" aria-label="Quizzy Kids Beranda">
+            <span class="brand-icon" aria-hidden="true">
+                <img src="assets/images/logo-quizzy.svg" alt="">
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">Quizzy <span class="brand-accent">Kids</span></span>
+                <span class="brand-tag">Kuis Seru Anak SD</span>
+            </span>
+        </a>
+
+        <button class="nav-toggle" id="navToggle" type="button" aria-label="Buka Menu Navigasi" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="main-nav" id="mainNav" aria-label="Navigasi Utama">
+            <ul class="nav-links">
+                <li><a href="index.html" class="active">Beranda</a></li>
+                <li><a href="kategori.html">Kategori Kuis</a></li>
+                <li><a href="index.html#cara-bermain">Cara Bermain</a></li>
+                <li><a href="tentang.html">Tentang Kami</a></li>
+            </ul>
+            <div class="nav-actions">
+                <a href="kelas.html" class="btn btn-sm btn-green">Pilih Kelas</a>
+                <a href="guru/login.html" id="navAuthAction" data-root-prefix="" class="btn btn-sm btn-outline">Login Guru</a>
+            </div>
+        </nav>
+    </div>
+</header>
+
+<div class="container flash-container" id="flashContainer"></div>
+
+<main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+        <div class="container hero-grid">
+            <div>
+                <div class="hero-pill">
+                    <span>&#11088;</span> Platform Kuis Anak SD Kelas 1 - 6
+                </div>
+                <h1 class="hero-title">
+                    Belajar Jadi Lebih Seru Bersama <span>Quizzy Kids!</span>
+                </h1>
+                <p class="hero-desc">
+                    Jawab kuis interaktif penuh warna untuk semua mata pelajaran SD, kumpulkan bintang pencapaian, dan bantu guru mengevaluasi belajar siswa dengan mudah langsung lewat browser.
+                </p>
+                <div class="hero-buttons">
+                    <a href="kelas.html" class="btn btn-lg btn-primary">Mulai Belajar</a>
+                    <a href="kategori.html" class="btn btn-lg btn-yellow">Coba Kuis</a>
+                </div>
+                <div class="hero-stats">
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-num">Kelas 1 - 6</span>
+                        <span class="hero-stat-label">Jenjang SD Lengkap</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-num" id="heroTotalKuis">12+ Kuis</span>
+                        <span class="hero-stat-label" id="heroTotalSoal">60+ Soal Pilihan</span>
+                    </div>
+                    <div class="hero-stat-item">
+                        <span class="hero-stat-num">100% Gratis</span>
+                        <span class="hero-stat-label">Tanpa Instal Aplikasi</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-illustration-card">
+                <img src="assets/images/hero-illustration.svg" alt="Ilustrasi Belajar Ceria Quizzy Kids" class="hero-illustration-img">
+            </div>
+        </div>
+    </section>
+
+    <!-- PILIHAN KELAS 1 - 6 SD -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Jenjang Sekolah Dasar</span>
+                <h2 class="section-title">Pilih Kelasmu Sekarang</h2>
+                <p class="section-subtitle">Materi dan tingkat kesulitan soal disesuaikan untuk siswa kelas 1 hingga kelas 6 SD.</p>
+            </div>
+
+            <div class="grades-grid" id="homeGradesGrid"></div>
+        </div>
+    </section>
+
+    <!-- KATEGORI MATA PELAJARAN -->
+    <section class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Mata Pelajaran</span>
+                <h2 class="section-title">Jelajahi Kategori Kuis</h2>
+                <p class="section-subtitle">Pilih mata pelajaran favoritmu dan langsung kerjakan kuis tanpa perlu login!</p>
+            </div>
+
+            <div class="subjects-grid" id="homeSubjectsGrid"></div>
+        </div>
+    </section>
+
+    <!-- DAFTAR KUIS POPULER -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Paling Sering Dimainkan</span>
+                <h2 class="section-title">Daftar Kuis Populer</h2>
+                <p class="section-subtitle">Yuk coba kuis pilihan yang seru ini dan lihat seberapa tinggi skormu!</p>
+            </div>
+
+            <div class="quizzes-grid" id="popularQuizzesGrid"></div>
+        </div>
+    </section>
+
+    <!-- CARA BERMAIN -->
+    <section class="section" id="cara-bermain">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Mudah &amp; Cepat</span>
+                <h2 class="section-title">Cara Bermain di Quizzy Kids</h2>
+                <p class="section-subtitle">Cukup 4 langkah sederhana untuk mulai belajar sambil bermain!</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <div class="step-num">1</div>
+                    <h3>Pilih Kelas &amp; Mapel</h3>
+                    <p>Tentukan kelasmu (1 - 6 SD) atau pilih langsung mata pelajaran yang ingin dilatih.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">2</div>
+                    <h3>Tulis Nama Panggilan</h3>
+                    <p>Pengunjung dan siswa bisa langsung mencoba kuis tanpa login, cukup isi nama panggilan.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">3</div>
+                    <h3>Jawab Soal Interaktif</h3>
+                    <p>Klik jawaban pilihan ganda dengan tombol besar dan lihat langsung apakah jawabanmu benar.</p>
+                </div>
+                <div class="step-card">
+                    <div class="step-num">4</div>
+                    <h3>Raih Bintang &amp; Skor</h3>
+                    <p>Dapatkan nilai otomatis, pesan motivasi, dan badge bintang pencapaian di akhir kuis!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- MANFAAT QUIZZY KIDS -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-badge">Kenapa Quizzy Kids?</span>
+                <h2 class="section-title">Manfaat untuk Siswa dan Guru SD</h2>
+                <p class="section-subtitle">Dirancang agar kegiatan belajar mengajar di kelas maupun di rumah terasa lebih efektif.</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon theme-blue">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                    </div>
+                    <h3>Belajar Tanpa Rasa Bosan</h3>
+                    <p>Tampilan ceria dengan warna ramah anak, progress bar, dan umpan balik langsung membuat anak semangat berlatih.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon theme-green">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                    </div>
+                    <h3>Evaluasi Guru Lebih Praktis</h3>
+                    <p>Guru dapat membuat kuis, menambah soal pilihan ganda, mengedit materi, dan memantau hasil siswa dalam satu dashboard.</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon theme-yellow">
+                        <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </div>
+                    <h3>Aman &amp; Ramah Anak</h3>
+                    <p>Dapat diakses langsung dari browser laptop, tablet, atau HP tanpa menginstal aplikasi dan tanpa meminta data sensitif anak.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="brand-logo footer-logo">
+                    <span class="brand-icon" aria-hidden="true">
+                        <img src="assets/images/logo-quizzy-footer.svg" alt="">
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-name text-white">Quizzy Kids</span>
+                        <span class="brand-tag text-blue-100">Belajar Ceria Kelas 1 - 6 SD</span>
+                    </span>
+                </a>
+                <p class="footer-desc">
+                    Platform kuis interaktif gratis yang dirancang khusus untuk membantu guru Sekolah Dasar mengevaluasi pembelajaran dan membuat siswa lebih bersemangat belajar.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="index.html">Beranda</a></li>
+                    <li><a href="kelas.html">Pilih Kelas (1 - 6 SD)</a></li>
+                    <li><a href="kategori.html">Kategori Kuis</a></li>
+                    <li><a href="tentang.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Mata Pelajaran</h3>
+                <ul>
+                    <li><a href="kategori.html?mapel=1">Matematika</a></li>
+                    <li><a href="kategori.html?mapel=2">Bahasa Indonesia</a></li>
+                    <li><a href="kategori.html?mapel=3">Bahasa Inggris</a></li>
+                    <li><a href="kategori.html?mapel=4">IPAS &amp; Pancasila</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Portal Guru</h3>
+                <ul>
+                    <li><a href="guru/login.html">Masuk Dashboard Guru</a></li>
+                    <li><a href="guru/dashboard.html">Kelola Kuis &amp; Soal</a></li>
+                    <li><a href="guru/hasil-siswa.html">Rekap Nilai Siswa</a></li>
+                </ul>
+                <p class="footer-note">Aman untuk anak &bull; Tanpa data pribadi sensitif &bull; Gratis melalui browser.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> <strong>Quizzy Kids</strong> &mdash; Media Pembelajaran Interaktif Sekolah Dasar.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="assets/js/data.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="assets/js/main.js"></script>
+<script src="assets/js/pages.js"></script>
+</body>
+</html>

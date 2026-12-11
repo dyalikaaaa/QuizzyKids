@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Guru - Quizzy Kids</title>
+    <link rel="icon" type="image/svg+xml" href="../assets/images/logo-quizzy.svg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../assets/css/style.css">
+</head>
+<body class="guru-body" data-page="guru-dashboard">
+<header class="guru-topbar">
+    <div class="container guru-topbar-inner">
+        <a href="dashboard.html" class="brand-logo">
+            <span class="brand-icon" aria-hidden="true">
+                <img src="../assets/images/logo-quizzy.svg" alt="">
+            </span>
+            <span class="brand-text">
+                <span class="brand-name">Quizzy <span class="brand-accent">Kids</span></span>
+                <span class="brand-tag">Panel Guru SD</span>
+            </span>
+        </a>
+
+        <nav class="guru-nav" aria-label="Navigasi Guru">
+            <a href="dashboard.html" class="active">Daftar Kuis</a>
+            <a href="kuis-form.html">+ Buat Kuis</a>
+            <a href="hasil-siswa.html">Hasil Siswa</a>
+            <a href="../index.html">Lihat Website</a>
+        </nav>
+
+        <div class="guru-user-box">
+            <span class="guru-user-name" id="guruUserName">Halo, Guru</span>
+            <a href="login.html" id="guruLogoutBtn" class="btn btn-sm btn-danger-outline">Keluar</a>
+        </div>
+    </div>
+</header>
+
+<main class="guru-main container">
+    <div id="flashContainer"></div>
+
+    <div class="guru-header-row">
+        <div>
+            <h1 style="margin-bottom: 4px;">Dashboard Guru</h1>
+            <p style="margin: 0; color: var(--slate-600);">Buat kuis baru, kelola pertanyaan, dan pantau hasil belajar siswa.</p>
+        </div>
+        <a href="kuis-form.html" class="btn btn-green">+ Tambah Kuis Baru</a>
+    </div>
+
+    <div class="stats-grid-4">
+        <div class="stat-card">
+            <div class="stat-card-label">Kuis Dibuat</div>
+            <div class="stat-card-val" id="statTotalKuis">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-label">Total Pertanyaan</div>
+            <div class="stat-card-val" id="statTotalSoal" style="color: var(--green-600);">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-label">Pengerjaan Siswa</div>
+            <div class="stat-card-val" id="statTotalPengerjaan" style="color: var(--amber-500);">0</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-card-label">Rata-rata Nilai</div>
+            <div class="stat-card-val" id="statRataRata" style="color: var(--indigo-500);">0%</div>
+        </div>
+    </div>
+
+    <div class="panel-card">
+        <div class="guru-header-row" style="margin-bottom: 16px;">
+            <h2 style="margin: 0;">Daftar Kuis Anda</h2>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                <button type="button" id="resetDemoDataBtn" class="btn btn-sm btn-danger-outline">Reset Data Demo</button>
+                <a href="hasil-siswa.html" class="btn btn-sm btn-outline">Lihat Semua Nilai Siswa</a>
+            </div>
+        </div>
+
+        <div id="guruQuizTableWrap"></div>
+    </div>
+</main>
+
+<footer class="site-footer">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="../index.html" class="brand-logo footer-logo">
+                    <span class="brand-icon" aria-hidden="true">
+                        <img src="../assets/images/logo-quizzy-footer.svg" alt="">
+                    </span>
+                    <span class="brand-text">
+                        <span class="brand-name text-white">Quizzy Kids</span>
+                        <span class="brand-tag text-blue-100">Belajar Ceria Kelas 1 - 6 SD</span>
+                    </span>
+                </a>
+                <p class="footer-desc">
+                    Platform kuis interaktif gratis yang dirancang khusus untuk membantu guru Sekolah Dasar mengevaluasi pembelajaran dan membuat siswa lebih bersemangat belajar.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h3>Navigasi</h3>
+                <ul>
+                    <li><a href="../index.html">Beranda</a></li>
+                    <li><a href="../kelas.html">Pilih Kelas (1 - 6 SD)</a></li>
+                    <li><a href="../kategori.html">Kategori Kuis</a></li>
+                    <li><a href="../tentang.html">Tentang Kami</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Mata Pelajaran</h3>
+                <ul>
+                    <li><a href="../kategori.html?mapel=1">Matematika</a></li>
+                    <li><a href="../kategori.html?mapel=2">Bahasa Indonesia</a></li>
+                    <li><a href="../kategori.html?mapel=3">Bahasa Inggris</a></li>
+                    <li><a href="../kategori.html?mapel=4">IPAS &amp; Pancasila</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h3>Portal Guru</h3>
+                <ul>
+                    <li><a href="login.html">Masuk Dashboard Guru</a></li>
+                    <li><a href="dashboard.html">Kelola Kuis &amp; Soal</a></li>
+                    <li><a href="hasil-siswa.html">Rekap Nilai Siswa</a></li>
+                </ul>
+                <p class="footer-note">Simulasi sisi klien (LocalStorage) untuk GitHub Pages.</p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; <span id="footerYear">2026</span> <strong>Quizzy Kids</strong> &mdash; Media Pembelajaran Interaktif Sekolah Dasar.</p>
+        </div>
+    </div>
+</footer>
+
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../assets/js/main.js"></script>
+<script src="../assets/js/guru.js"></script>
+</body>
+</html>
